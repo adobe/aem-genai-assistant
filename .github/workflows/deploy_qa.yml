@@ -27,9 +27,6 @@ jobs:
           TARGET_API_KEY: 1a6d085515114ef9a6937de9ab7d61fe
           IMS_ENDPOINT: 'https://ims-na1.adobelogin.com'
           IMS_CLIENT_ID: aem-genai-assistant
-          IMS_SERVICE_CLIENT_ID: aem-sidekick-genai-assistant
-          IMS_SERVICE_CLIENT_SECRET: ${{ secrets.IMS_SERVICE_CLIENT_SECRET }}
-          IMS_SERVICE_PERM_AUTH_CODE: ${{ secrets.IMS_SERVICE_PERM_AUTH_CODE }}
           IMS_PRODUCT_CONTEXT: dma_aem_cloud
           EXPRESS_ENTITLEMENT: spark
           ACCESS_PLATFORM_APP_ID: AemGenerateVariations1

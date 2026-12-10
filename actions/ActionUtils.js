@@ -9,11 +9,25 @@
  * OF ANY KIND, either express or implied. See the License for the specific language
  * governing permissions and limitations under the License.
  */
+const TRUSTED_IMS_ENDPOINTS = [
+  'https://ims-na1.adobelogin.com',
+];
+
 function checkForAdobeInternalUser(profile) {
   const emailPattern = /.+@[Aa][Dd][Oo][Bb][Ee]([Tt][Ee][Ss][Tt])?\.[Cc][Oo][Mm]$/;
   return emailPattern.test(profile.email);
 }
 
+// IMS decides who the caller is, so only Adobe IMS endpoints are accepted.
+function getTrustedImsEndpoint(params) {
+  const endpoint = params.IMS_ENDPOINT;
+  if (!TRUSTED_IMS_ENDPOINTS.includes(endpoint)) {
+    throw new Error('Untrusted IMS endpoint');
+  }
+  return endpoint;
+}
+
 module.exports = {
   checkForAdobeInternalUser,
+  getTrustedImsEndpoint,
 };

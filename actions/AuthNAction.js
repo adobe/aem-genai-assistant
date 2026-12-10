@@ -13,6 +13,7 @@
 const { Core } = require('@adobe/aio-sdk');
 const QueryStringAddon = require('wretch/addons/queryString');
 const wretch = require('./Network.js');
+const { getTrustedImsEndpoint } = require('./ActionUtils.js');
 
 const logger = Core.Logger('AuthNAction');
 
@@ -53,7 +54,7 @@ async function isValidToken(endpoint, clientId, token) {
  * @returns {Promise<string>} the token string
  */
 async function getAccessToken(params) {
-  const imsEndpoint = params.IMS_ENDPOINT;
+  const imsEndpoint = getTrustedImsEndpoint(params);
   const clientId = params.IMS_CLIENT_ID;
 
   // First, check if a bearer user access token is set

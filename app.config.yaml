@@ -4,11 +4,14 @@ application:
     packages:
       aem-genai-assistant:
         license: Apache-2.0
+        # Every action is `final`: its inputs are fixed at deploy time.
         actions:
           complete:
             function: actions/complete/index.js
             web: true
             runtime: nodejs:18
+            annotations:
+              final: true
             inputs:
               IMS_ENDPOINT: $IMS_ENDPOINT
               IMS_CLIENT_ID: $IMS_CLIENT_ID
@@ -22,6 +25,8 @@ application:
             function: actions/generate/index.js
             web: false
             runtime: nodejs:18
+            annotations:
+              final: true
             limits:
               timeout: 300000 # in ms (300 sec)
             inputs:
@@ -31,6 +36,8 @@ application:
             function: actions/feedback/index.js
             web: true
             runtime: nodejs:18
+            annotations:
+              final: true
             inputs:
               AZURE_OPENAI_ENDPOINT: $AZURE_OPENAI_ENDPOINT
               AZURE_OPENAI_API_KEY: $AZURE_OPENAI_API_KEY
@@ -46,6 +53,8 @@ application:
             function: actions/target/index.js
             web: true
             runtime: nodejs:18
+            annotations:
+              final: true
             inputs:
               IMS_ENDPOINT: $IMS_ENDPOINT
               IMS_CLIENT_ID: $IMS_CLIENT_ID
@@ -54,6 +63,8 @@ application:
             function: actions/csv/index.js
             web: true
             runtime: nodejs:18
+            annotations:
+              final: true
             inputs:
               IMS_ENDPOINT: $IMS_ENDPOINT
               IMS_CLIENT_ID: $IMS_CLIENT_ID
@@ -61,6 +72,8 @@ application:
             function: actions/cf/index.js
             web: true
             runtime: nodejs:18
+            annotations:
+              final: true
             inputs:
               IMS_ENDPOINT: $IMS_ENDPOINT
               IMS_CLIENT_ID: $IMS_CLIENT_ID
@@ -71,6 +84,8 @@ application:
             function: actions/scraper/index.js
             web: true
             runtime: nodejs:18
+            annotations:
+              final: true
             inputs:
               AZURE_OPENAI_ENDPOINT: $AZURE_OPENAI_ENDPOINT
               AZURE_OPENAI_API_KEY: $AZURE_OPENAI_API_KEY

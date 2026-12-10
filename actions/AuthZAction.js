@@ -14,7 +14,7 @@ const { Core } = require('@adobe/aio-sdk');
 const LaunchDarkly = require('@launchdarkly/node-server-sdk');
 const QueryStringAddon = require('wretch/addons/queryString');
 const wretch = require('./Network.js');
-const { checkForAdobeInternalUser } = require('./ActionUtils.js');
+const { checkForAdobeInternalUser, getTrustedImsEndpoint } = require('./ActionUtils.js');
 
 const logger = Core.Logger('AuthZAction');
 
@@ -85,7 +85,7 @@ async function checkForEarlyProductAccess(toggle, sdkKey, isInternal, org) {
 
 function asAuthZAction(action) {
   return async (params) => {
-    const imsEndpoint = params.IMS_ENDPOINT;
+    const imsEndpoint = getTrustedImsEndpoint(params);
     const clientId = params.IMS_CLIENT_ID;
     const productContext = params.IMS_PRODUCT_CONTEXT;
     const earlyAccessToggle = params.FT_EARLY_ACCESS;

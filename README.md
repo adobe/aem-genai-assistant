@@ -65,9 +65,6 @@ AZURE_OPENAI_ENDPOINT=
 IMS_ENDPOINT=https://ims-na1.adobelogin.com # the only supported value
 IMS_PRODUCT_CONTEXT=dma_aem_cloud
 IMS_CLIENT_ID=aem-genai-assistant # This is the IMSS client ID for validating service tokens and checking the product context
-IMS_SERVICE_CLIENT_ID=aem-sidekick-genai-assistant # This is the IMSS client ID for generating a service token. This ID is associated with the AZURE_OPENAI_API_KEY.
-IMS_SERVICE_CLIENT_SECRET=
-IMS_SERVICE_PERM_AUTH_CODE=
 
 ## Splunk environment variables
 SPLUNK_HEC__HEC_TOKEN=
@@ -78,8 +75,6 @@ LD_SDK_KEY=
 ```
 
 In addition, the following values need to be manually set (request from a teammate or admin):
-- `IMS_SERVICE_CLIENT_SECRET`
-- `IMS_SERVICE_PERM_AUTH_CODE`
 - `SPLUNK_HEC__HEC_TOKEN`
 - `EXPRESS_ENTITLEMENT`
 - `EXPRESS_SDK_URL`
